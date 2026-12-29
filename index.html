@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIUUU Button</title>
+  <meta name="description" content="Press the button. Ronaldo screams. That is the whole website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1 class="sr-only">SIUUU Button</h1>
+
+    <div class="top">
+      <div class="stage" id="stage">
+        <video id="video" src="ronald23.mp4" preload="auto" playsinline></video>
+        <img class="poster" id="poster" src="assets/ronaldo.jpg" width="1280" height="720"
+             alt="Cristiano Ronaldo shouting into a microphone on the pitch">
+        <p class="notice" id="notice" hidden></p>
+      </div>
+
+      <div class="shirt">
+        <span class="shirt-name">SIUUUs</span>
+        <output class="shirt-number" id="count">0</output>
+        <span class="shirt-note" id="note">Press the button</span>
+      </div>
+    </div>
+
+    <button class="siuuu" id="siuuu" type="button" aria-label="SIUUU: play the video">
+      <span id="siuuuText">SIUUU</span>
+    </button>
+
+    <div class="controls">
+      <button type="button" id="replay" disabled>Replay</button>
+      <button type="button" id="fullscreen">Fullscreen</button>
+      <button type="button" id="confetti">Confetti</button>
+      <button type="button" id="sound">Sound: on</button>
+    </div>
+  </main>
+
+  <footer>
+    Video: <a href="https://www.youtube.com/watch?v=jKLMim0y1Lg">N5 Football on YouTube</a>.
+    Fan-made joke, not affiliated with Cristiano Ronaldo.
+  </footer>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+:root {
+  --red: #c4122f;
+  --dark-red: #8d0a20;
+  --green: #0b5d3b;
+  --yellow: #ffd31a;
+  --white: #fff8ec;
+  --ink: #2a0309;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--red);
+  color: var(--white);
+  font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-x: hidden;
+}
+
+main {
+  width: min(1160px, 100% - 2rem);
+  margin: auto;
+  padding: 1.5rem 0 1rem;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 73vh) minmax(220px, 1fr);
+  gap: 1.5rem;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1028 / 704; 
+  background: #000;
+  overflow: hidden;
+}
+
+.stage video,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster { object-fit: cover; }
+.playing .poster { visibility: hidden; }
+.stage:fullscreen { width: 100vw; height: 100vh; }
+.stage:fullscreen .poster { object-fit: contain; }
+
+.notice {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+}
+
+.shirt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--green);
+  text-align: center;
+}
+
+.shirt-name { font-size: 2.25rem; font-weight: 900; }
+.shirt-number {
+  font-size: 11rem;
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+.shirt-number.long { font-size: 6.5rem; }
+.shirt-note { min-height: 1.2em; }
+
+.siuuu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(130px, 27vh, 250px);
+  margin: 1.5rem 0 1.75rem;
+  padding: 0 1.5rem;
+  border: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 12px 0 var(--dark-red);
+  font: inherit;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.siuuu:hover { background: #ffe05c; }
+.siuuu:active { transform: translateY(10px); box-shadow: 0 2px 0 var(--dark-red); }
+#siuuuText { white-space: nowrap; }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.controls button {
+  min-height: 48px;
+  border: 2px solid var(--white);
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button:hover:not(:disabled) { background: var(--white); color: var(--ink); }
+.controls button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+button:focus-visible,
+a:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+
+footer { padding: 0.75rem 1rem 1rem; text-align: center; font-size: 1.125rem; }
+a { color: inherit; }
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.shake { animation: shake 0.5s; }
+@keyframes shake {
+  20% { transform: translate(-10px, 6px) rotate(-0.8deg); }
+  40% { transform: translate(10px, -6px) rotate(0.8deg); }
+  60% { transform: translate(-6px, -4px) rotate(-0.4deg); }
+  80% { transform: translate(6px, 4px) rotate(0.4deg); }
+}
+
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr; gap: 1rem; }
+  .shirt { display: grid; grid-template-columns: 1fr auto; text-align: left; padding: 0.5rem 1rem; }
+  .shirt-number, .shirt-number.long { grid-column: 2; grid-row: 1 / 3; font-size: 5rem; }
+  .shirt-name { align-self: end; }
+  .shirt-note { align-self: start; }
+  .siuuu { margin: 1rem 0 1.5rem; height: 150px; }
+  .controls { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake { animation: none; }
+  .siuuu { transition: none; }
+}
